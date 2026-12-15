@@ -1,0 +1,40 @@
+{
+  "original_dataset": {
+    "title": "Data supporting Motion of water monomers reveals a kinetic barrier to ice nucleation on graphene",
+    "citation": "Tamtögl A, Bahn E, Sacchi M, et al. (2021). Apollo, University of Cambridge.",
+    "doi": "10.17863/CAM.55076",
+    "doi_url": "https://doi.org/10.17863/CAM.55076",
+    "repository_record": "https://www.repository.cam.ac.uk/items/634ec923-8232-41d1-b0d0-f41eeca0cfa9",
+    "license": "Creative Commons Attribution 4.0 International, except where otherwise noted in the repository record",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "related_paper_doi": "10.1038/s41467-021-23226-5"
+  },
+  "archive": {
+    "path": "HeH2OGR.zip",
+    "content_url": "https://api.repository.cam.ac.uk/server/api/core/bitstreams/12d62fcb-a3ab-474f-908b-79915f2c05a5/content",
+    "metadata_url": "https://api.repository.cam.ac.uk/server/api/core/bitstreams/12d62fcb-a3ab-474f-908b-79915f2c05a5",
+    "retrieved_date": "2026-12-15",
+    "status": 200,
+    "bytes": 9281395,
+    "md5": "48735f294c6364684532a6d9d32c0b8b",
+    "md5_matches_repository": true,
+    "sha256": "3aacef439a6815af82d3622ac89a4b9ceca10238162eb224df45322a3fc9ceec",
+    "zip_members": 326,
+    "file_members": 322,
+    "zip_crc_check_passed": true,
+    "changes": "None"
+  },
+  "derivatives": [
+    {
+      "path": "water_kinetics_replay.json",
+      "generated_by": "replay_water_kinetics.py",
+      "changes": "Fits the author-identified processed spin-echo traces and runs independent weighted Arrhenius regressions. Includes variants with and without author tail preprocessing."
+    },
+    {
+      "path": "uptake_reflectivity_replay.csv",
+      "generated_by": "replay_water_kinetics.py",
+      "changes": "Transforms the author-script subset of DosingData.mat into a tidy table. The counts are corrected for attenuation and normalized to the mean of the first ten observations. Time is shifted by 60 s and extractor pressure receives the archived ionisation correction."
+    }
+  ],
+  "scope": "A documented experimental control for cryogenic interfacial water dynamics on supported monolayer graphene. Does not supply controlled twist-angle, vapor humidity, or spatially resolved coverage series for twisted bilayer graphene."
+}

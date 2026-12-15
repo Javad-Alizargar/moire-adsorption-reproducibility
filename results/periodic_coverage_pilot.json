@@ -1,0 +1,160 @@
+{
+  "scope": "Synthetic constant-desorption periodic control. All length, time, D and source coefficients are nondimensional.",
+  "cell_basis_in_columns": [
+    [
+      1.0,
+      0.5
+    ],
+    [
+      0.0,
+      0.8660254037844386
+    ]
+  ],
+  "reciprocal_vector": [
+    6.283185307179586,
+    -3.6275987284684357
+  ],
+  "equation": "dc/dt = D Laplacian(c) + 0.018 + 0.014 cos(2 pi u) - c for t >= 0",
+  "source_step_duration": 2.0,
+  "results": [
+    {
+      "grid": 12,
+      "D": 0.005,
+      "end_mean": 0.015563964897840303,
+      "end_mode_coefficient": 0.010234641213430838,
+      "end_max_field_error": 3.765291593056143e-05,
+      "mean_trace_error": 3.900666248335405e-12,
+      "final_mean_discrete_laplacian": 4.3792130415770066e-16,
+      "minimum_coverage": 0.0,
+      "maximum_coverage": 0.025798606111271157
+    },
+    {
+      "grid": 12,
+      "D": 0.03,
+      "end_mean": 0.01556396490013138,
+      "end_mode_coefficient": 0.005470464104479913,
+      "end_max_field_error": 7.351198951650179e-05,
+      "mean_trace_error": 2.4256690406287973e-12,
+      "final_mean_discrete_laplacian": 1.1102230246251565e-16,
+      "minimum_coverage": 0.0,
+      "maximum_coverage": 0.021034429004611273
+    },
+    {
+      "grid": 12,
+      "D": 0.15,
+      "end_mean": 0.015563964901697218,
+      "end_mode_coefficient": 0.00160606874166499,
+      "end_max_field_error": 3.227177895431636e-05,
+      "mean_trace_error": 5.032883831912471e-13,
+      "final_mean_discrete_laplacian": 0.0,
+      "minimum_coverage": 0.0,
+      "maximum_coverage": 0.017170033639928778
+    },
+    {
+      "grid": 24,
+      "D": 0.005,
+      "end_mean": 0.015563964897874795,
+      "end_mode_coefficient": 0.010206444668060343,
+      "end_max_field_error": 9.456370525609027e-06,
+      "mean_trace_error": 3.866174741462558e-12,
+      "final_mean_discrete_laplacian": 4.440892098500626e-16,
+      "minimum_coverage": 0.0,
+      "maximum_coverage": 0.02577040956593512
+    },
+    {
+      "grid": 24,
+      "D": 0.03,
+      "end_mean": 0.015563964901608909,
+      "end_mode_coefficient": 0.005415279401152422,
+      "end_max_field_error": 1.8327288621337173e-05,
+      "mean_trace_error": 3.183685953755955e-13,
+      "final_mean_discrete_laplacian": -2.220446049250313e-16,
+      "minimum_coverage": 0.0,
+      "maximum_coverage": 0.020979244298116883
+    },
+    {
+      "grid": 24,
+      "D": 0.15,
+      "end_mean": 0.01556396490174097,
+      "end_mode_coefficient": 0.0015817976122675128,
+      "end_max_field_error": 8.000665371359766e-06,
+      "mean_trace_error": 5.091413401991929e-16,
+      "final_mean_discrete_laplacian": 1.7763568394002505e-15,
+      "minimum_coverage": 0.0,
+      "maximum_coverage": 0.017145762533300187
+    },
+    {
+      "grid": 48,
+      "D": 0.005,
+      "end_mean": 0.015563964900589332,
+      "end_mode_coefficient": 0.010199355087876762,
+      "end_max_field_error": 2.366792417083513e-06,
+      "mean_trace_error": 2.9403840473563037e-12,
+      "final_mean_discrete_laplacian": 2.220446049250313e-16,
+      "minimum_coverage": 0.0,
+      "maximum_coverage": 0.02576331999555898
+    },
+    {
+      "grid": 48,
+      "D": 0.03,
+      "end_mean": 0.015563964901740899,
+      "end_mode_coefficient": 0.005401530737855963,
+      "end_max_field_error": 4.578625120401497e-06,
+      "mean_trace_error": 2.5849548196399397e-15,
+      "final_mean_discrete_laplacian": -3.552713678800501e-15,
+      "minimum_coverage": 0.0,
+      "maximum_coverage": 0.020965495643434393
+    },
+    {
+      "grid": 48,
+      "D": 0.15,
+      "end_mean": 0.015563964901741103,
+      "end_mode_coefficient": 0.0015757929517070252,
+      "end_max_field_error": 1.995995369232645e-06,
+      "mean_trace_error": 2.3418766925686896e-16,
+      "final_mean_discrete_laplacian": -4.440892098500626e-16,
+      "minimum_coverage": 0.0,
+      "maximum_coverage": 0.01713975786329806
+    }
+  ],
+  "grid_refinement_orders": [
+    1.9934031245849517,
+    2.003986200784917,
+    2.012081216233556,
+    1.9983533872428885,
+    2.00100701341136,
+    2.0030116124209334
+  ],
+  "sensor_footprint_response": [
+    {
+      "footprint_std_over_cell_side": 0.0,
+      "mode_gain": 1.0,
+      "end_mode_separation_coverage_fraction": 0.008623562136169736
+    },
+    {
+      "footprint_std_over_cell_side": 0.05,
+      "mode_gain": 0.9363205785677591,
+      "end_mode_separation_coverage_fraction": 0.008074418688653467
+    },
+    {
+      "footprint_std_over_cell_side": 0.1,
+      "mode_gain": 0.7685962724186927,
+      "end_mode_separation_coverage_fraction": 0.006628037712831038
+    },
+    {
+      "footprint_std_over_cell_side": 0.2,
+      "mode_gain": 0.34897401931199007,
+      "end_mode_separation_coverage_fraction": 0.003009399139445844
+    },
+    {
+      "footprint_std_over_cell_side": 0.35,
+      "mode_gain": 0.03979274096969443,
+      "end_mode_separation_coverage_fraction": 0.0003431551743206671
+    },
+    {
+      "footprint_std_over_cell_side": 0.5,
+      "mode_gain": 0.0013882153642188046,
+      "end_mode_separation_coverage_fraction": 1.1971361451726362e-05
+    }
+  ]
+}

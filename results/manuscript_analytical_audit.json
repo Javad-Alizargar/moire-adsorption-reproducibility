@@ -1,0 +1,17 @@
+{
+  "forecast_bound_max_ratio": 0.7908280983138509,
+  "profile_information": [
+    {
+      "sigma_over_side": 0.1,
+      "profiled_D_information_unit_noise": 0.006091772517668642
+    },
+    {
+      "sigma_over_side": 0.2,
+      "profiled_D_information_unit_noise": 0.0012595513305813054
+    },
+    {
+      "sigma_over_side": 0.35,
+      "profiled_D_information_unit_noise": 1.6389538835251343e-05
+    }
+  ]
+}

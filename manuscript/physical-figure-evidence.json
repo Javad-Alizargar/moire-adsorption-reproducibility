@@ -1,0 +1,125 @@
+{
+  "sources": [
+    "results\\periodic_coverage_pilot.json",
+    "results\\adsorption_inverse_benchmark.json",
+    "periodic_coverage_pilot.py",
+    "adsorption_inverse_benchmark.py"
+  ],
+  "fig1-observation-geometry": {
+    "values": {
+      "coverage_field_range_pct": [
+        1.0167012785167946,
+        2.096091701831399
+      ],
+      "rate_profile_deltas": [
+        0.0,
+        0.1,
+        0.32
+      ],
+      "readouts_per_design": 32,
+      "calibration_steps": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          1.4,
+          -1.0
+        ],
+        [
+          2.5,
+          1.0
+        ],
+        [
+          3.2,
+          -1.0
+        ]
+      ],
+      "withheld_steps": [
+        [
+          0.0,
+          0.55
+        ],
+        [
+          0.6,
+          0.7
+        ],
+        [
+          2.2,
+          -0.8
+        ],
+        [
+          3.1,
+          -0.45
+        ]
+      ]
+    },
+    "panels": {
+      "A": "Rhombic cell defined by the archived cell basis. Sampling centers and one hexagonal Voronoi control volume illustrate the periodic finite-volume geometry.",
+      "B": "Relative adsorption and desorption coefficients of the inverse fixtures. The source contrast is 0.65 and the exchange contrasts are those declared in the benchmark cases.",
+      "C": "Analytical coverage for the constant-exchange pilot at time 2, D=0.03. The marker gives a locally registered position at fractional u=0. Field is from the documented step response, not experimental data.",
+      "D": "Unit-integral observation weights along the modeled u-coordinate for the three Gaussian sensor widths, together with the uniform mean kernel. The wrapped Gaussian is evaluated by its Fourier series.",
+      "E": "Dimensionless pressure obtained by summing the signed jumps in the archived calibration and withheld validation programs.",
+      "F": "The actual 32 calibration times and alternating masks. Mean only uses 32 pooled readouts and the mixed design uses 16 pooled plus 16 registered local readouts."
+    }
+  },
+  "fig2-forward-controls": {
+    "values": {
+      "mean_endpoint_percent": [
+        1.556396490058933,
+        1.5563964901740899,
+        1.5563964901741103
+      ],
+      "first_mode_endpoints_pp": [
+        1.0199355087876762,
+        0.5401530737855963,
+        0.15757929517070252
+      ],
+      "gain_at_0p35": 0.03979274096969443,
+      "full_field_errors_pp": [
+        [
+          0.003765291593056143,
+          0.0009456370525609027,
+          0.0002366792417083513
+        ],
+        [
+          0.0073511989516501786,
+          0.0018327288621337173,
+          0.0004578625120401497
+        ],
+        [
+          0.0032271778954316363,
+          0.0008000665371359766,
+          0.0001995995369232645
+        ]
+      ],
+      "trace_errors_pp_nominal_scale": [
+        [
+          0.004263972444377323,
+          0.0010638949135685194,
+          0.0002658401898592233
+        ],
+        [
+          0.004267218442902992,
+          0.0010646189765834146,
+          0.00026601462674870623
+        ],
+        [
+          0.002644930194592862,
+          0.0006619468368869035,
+          0.00016552766738706646
+        ]
+      ],
+      "max_pilot_mean_trace_error_fraction": 3.900666248335405e-12,
+      "noiseless_inverse_reference_mean_max_difference_per_unit_source": 1.7106316363424412e-12
+    },
+    "panels": {
+      "A": "Exact mean under the pilot pressure step. The three finite-volume endpoints at N=48 are coincident to plotting precision.",
+      "B": "Analytical first cosine-mode coefficients for the three pilot D values. Filled endpoint marks are the audited 48-by-48 finite-volume values.",
+      "C": "Analytical first-mode Gaussian transfer compared with the archived sampled widths. At relative width 0.35 the first mode retains 3.98% of its amplitude.",
+      "D": "Audited maximum full-field endpoint deviations from the pilot analytical solution, expressed in coverage percentage points.",
+      "E": "Maximum across-time deviation in the larger of the mean and local excess forward traces, comparing the inverse finite-volume discretization at each N with 144-point Fourier collocation. Unit-source archive traces are scaled by the nominal 0.018 amplitude and converted to coverage percentage points. These are forward errors, not inverse parameter or held-out forecast errors.",
+      "F": "Audited maximum absolute deviation of the finite-volume mean from the closed-form pilot mean, in units of 10^-12 fraction coverage."
+    }
+  }
+}

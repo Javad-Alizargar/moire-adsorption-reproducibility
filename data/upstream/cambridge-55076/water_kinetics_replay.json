@@ -1,0 +1,477 @@
+{
+  "dataset_doi": "10.17863/CAM.55076",
+  "article_doi": "10.1038/s41467-021-23226-5",
+  "archive_sha256": "3aacef439a6815af82d3622ac89a4b9ceca10238162eb224df45322a3fc9ceec",
+  "scope": "Water on graphene/Ni(111) in UHV at cryogenic temperatures",
+  "original_fig4a_report": {
+    "activation_energy_meV": 60,
+    "one_sigma_meV": 4,
+    "coverage_ML": 0.07
+  },
+  "arrhenius": [
+    {
+      "delta_K_nominal_A_inverse": 0.22,
+      "level_last_five_points": true,
+      "grouped_results": [
+        {
+          "temperature_K": 113.0,
+          "alpha_ps_inverse": 0.010826072044781958,
+          "alpha_68pct_half_width": 0.0007009852119193824,
+          "runs": [
+            {
+              "run_id": 10769,
+              "delta_K_A_inverse": 0.21985781131307525,
+              "cutoff_ps": 12.0,
+              "points": 38,
+              "alpha_ps_inverse": 0.010826072044781958,
+              "alpha_68pct_half_width": 0.0007009852119193824,
+              "amplitude": 0.07020780556629046,
+              "offset": 0.3901514098237954,
+              "rms_polarisation": 0.0029928458076993575
+            }
+          ]
+        },
+        {
+          "temperature_K": 118.0,
+          "alpha_ps_inverse": 0.013009904582764747,
+          "alpha_68pct_half_width": 0.0010808474052855022,
+          "runs": [
+            {
+              "run_id": 10771,
+              "delta_K_A_inverse": 0.21985711947595737,
+              "cutoff_ps": 10.0,
+              "points": 40,
+              "alpha_ps_inverse": 0.013009904582764747,
+              "alpha_68pct_half_width": 0.0010808474052855022,
+              "amplitude": 0.0712794542444641,
+              "offset": 0.3813419981460352,
+              "rms_polarisation": 0.004092467955018656
+            }
+          ]
+        },
+        {
+          "temperature_K": 125.0,
+          "alpha_ps_inverse": 0.01879424245908548,
+          "alpha_68pct_half_width": 0.0007175711162061368,
+          "runs": [
+            {
+              "run_id": 10615,
+              "delta_K_A_inverse": 0.21960382246288596,
+              "cutoff_ps": 12.0,
+              "points": 38,
+              "alpha_ps_inverse": 0.01879424245908548,
+              "alpha_68pct_half_width": 0.0007175711162061368,
+              "amplitude": 0.2814012831286403,
+              "offset": 0.10390904781527663,
+              "rms_polarisation": 0.006434461454181242
+            }
+          ]
+        },
+        {
+          "temperature_K": 130.0,
+          "alpha_ps_inverse": 0.02408779544052885,
+          "alpha_68pct_half_width": 0.0008580539617883011,
+          "runs": [
+            {
+              "run_id": 10564,
+              "delta_K_A_inverse": 0.21947647806377146,
+              "cutoff_ps": 12.0,
+              "points": 39,
+              "alpha_ps_inverse": 0.02408779544052885,
+              "alpha_68pct_half_width": 0.0008580539617883011,
+              "amplitude": 0.2670279922207166,
+              "offset": 0.10485961572709553,
+              "rms_polarisation": 0.005513822615228854
+            }
+          ]
+        }
+      ],
+      "arrhenius_regressions": [
+        {
+          "weighting": "script_inverse_half_width",
+          "Ea_meV": 59.69921282362644,
+          "Ea_regression_SE_meV": 3.894116664538159,
+          "alpha0_ps_inverse": 4.853609456977577,
+          "regression_dof": 2
+        },
+        {
+          "weighting": "propagated_log_inverse_variance",
+          "Ea_meV": 60.98401037845151,
+          "Ea_regression_SE_meV": 3.53984431022858,
+          "alpha0_ps_inverse": 5.496399993576145,
+          "regression_dof": 2
+        }
+      ]
+    },
+    {
+      "delta_K_nominal_A_inverse": 0.55,
+      "level_last_five_points": true,
+      "grouped_results": [
+        {
+          "temperature_K": 113.0,
+          "alpha_ps_inverse": 0.010496925183945821,
+          "alpha_68pct_half_width": 0.0010489143308808821,
+          "runs": [
+            {
+              "run_id": 10768,
+              "delta_K_A_inverse": 0.5490529419454918,
+              "cutoff_ps": 12.0,
+              "points": 38,
+              "alpha_ps_inverse": 0.010496925183945821,
+              "alpha_68pct_half_width": 0.0010489143308808821,
+              "amplitude": 0.03839094531764591,
+              "offset": 0.3499450735161387,
+              "rms_polarisation": 0.002527268489192046
+            }
+          ]
+        },
+        {
+          "temperature_K": 118.0,
+          "alpha_ps_inverse": 0.01317137586114795,
+          "alpha_68pct_half_width": 0.0013806743717888503,
+          "runs": [
+            {
+              "run_id": 10767,
+              "delta_K_A_inverse": 0.5490449672208668,
+              "cutoff_ps": 12.0,
+              "points": 38,
+              "alpha_ps_inverse": 0.01317137586114795,
+              "alpha_68pct_half_width": 0.0013806743717888503,
+              "amplitude": 0.04538392872914981,
+              "offset": 0.2982889549191399,
+              "rms_polarisation": 0.003079221923289989
+            }
+          ]
+        },
+        {
+          "temperature_K": 125.0,
+          "alpha_ps_inverse": 0.018597860473379822,
+          "alpha_68pct_half_width": 0.0013302217756454347,
+          "runs": [
+            {
+              "run_id": 10607,
+              "delta_K_A_inverse": 0.5484087372768391,
+              "cutoff_ps": 12.0,
+              "points": 38,
+              "alpha_ps_inverse": 0.020276862611546702,
+              "alpha_68pct_half_width": 0.0014865343210275115,
+              "amplitude": 0.08819431032676882,
+              "offset": 0.13772278740610724,
+              "rms_polarisation": 0.003783399755073425
+            },
+            {
+              "run_id": 10621,
+              "delta_K_A_inverse": 0.5484129705764627,
+              "cutoff_ps": 12.0,
+              "points": 38,
+              "alpha_ps_inverse": 0.016918858335212946,
+              "alpha_68pct_half_width": 0.0022759010311360775,
+              "amplitude": 0.07553319367701437,
+              "offset": 0.1798284358103489,
+              "rms_polarisation": 0.006259682074555344
+            }
+          ]
+        },
+        {
+          "temperature_K": 130.0,
+          "alpha_ps_inverse": 0.023594035223432924,
+          "alpha_68pct_half_width": 0.0015055106132258423,
+          "runs": [
+            {
+              "run_id": 10557,
+              "delta_K_A_inverse": 0.5480996095050019,
+              "cutoff_ps": 12.0,
+              "points": 35,
+              "alpha_ps_inverse": 0.021650002553838813,
+              "alpha_68pct_half_width": 0.0023847147945054346,
+              "amplitude": 0.06399919902883987,
+              "offset": 0.14559172513402677,
+              "rms_polarisation": 0.004015284292245797
+            },
+            {
+              "run_id": 10571,
+              "delta_K_A_inverse": 0.5481013961105569,
+              "cutoff_ps": 12.0,
+              "points": 39,
+              "alpha_ps_inverse": 0.02553806789302704,
+              "alpha_68pct_half_width": 0.0018735122605358083,
+              "amplitude": 0.08740399757929823,
+              "offset": 0.12075157665363097,
+              "rms_polarisation": 0.0036382336203465023
+            }
+          ]
+        }
+      ],
+      "arrhenius_regressions": [
+        {
+          "weighting": "script_inverse_half_width",
+          "Ea_meV": 60.18383599530599,
+          "Ea_regression_SE_meV": 2.0503357425462583,
+          "alpha0_ps_inverse": 5.007259768712002,
+          "regression_dof": 2
+        },
+        {
+          "weighting": "propagated_log_inverse_variance",
+          "Ea_meV": 60.999666712036934,
+          "Ea_regression_SE_meV": 1.9534428131218464,
+          "alpha0_ps_inverse": 5.416469327929254,
+          "regression_dof": 2
+        }
+      ]
+    },
+    {
+      "delta_K_nominal_A_inverse": 0.22,
+      "level_last_five_points": false,
+      "grouped_results": [
+        {
+          "temperature_K": 113.0,
+          "alpha_ps_inverse": 0.010826072042037787,
+          "alpha_68pct_half_width": 0.0007304055078474849,
+          "runs": [
+            {
+              "run_id": 10769,
+              "delta_K_A_inverse": 0.21985781131307525,
+              "cutoff_ps": 12.0,
+              "points": 38,
+              "alpha_ps_inverse": 0.010826072042037787,
+              "alpha_68pct_half_width": 0.0007304055078474849,
+              "amplitude": 0.07020780555288907,
+              "offset": 0.39015140982496016,
+              "rms_polarisation": 0.00311845531799058
+            }
+          ]
+        },
+        {
+          "temperature_K": 118.0,
+          "alpha_ps_inverse": 0.013009904584912945,
+          "alpha_68pct_half_width": 0.0011155446863250144,
+          "runs": [
+            {
+              "run_id": 10771,
+              "delta_K_A_inverse": 0.21985711947595737,
+              "cutoff_ps": 10.0,
+              "points": 40,
+              "alpha_ps_inverse": 0.013009904584912945,
+              "alpha_68pct_half_width": 0.0011155446863250144,
+              "amplitude": 0.07127945424174865,
+              "offset": 0.38134199814921416,
+              "rms_polarisation": 0.004223844047617235
+            }
+          ]
+        },
+        {
+          "temperature_K": 125.0,
+          "alpha_ps_inverse": 0.018794242629634295,
+          "alpha_68pct_half_width": 0.0007363463089503702,
+          "runs": [
+            {
+              "run_id": 10615,
+              "delta_K_A_inverse": 0.21960382246288596,
+              "cutoff_ps": 12.0,
+              "points": 38,
+              "alpha_ps_inverse": 0.018794242629634295,
+              "alpha_68pct_half_width": 0.0007363463089503702,
+              "amplitude": 0.2814012840520981,
+              "offset": 0.10390904804708576,
+              "rms_polarisation": 0.0066028185998723244
+            }
+          ]
+        },
+        {
+          "temperature_K": 130.0,
+          "alpha_ps_inverse": 0.024087795441312374,
+          "alpha_68pct_half_width": 0.0008627076733515231,
+          "runs": [
+            {
+              "run_id": 10564,
+              "delta_K_A_inverse": 0.21947647806377146,
+              "cutoff_ps": 12.0,
+              "points": 39,
+              "alpha_ps_inverse": 0.024087795441312374,
+              "alpha_68pct_half_width": 0.0008627076733515231,
+              "amplitude": 0.26702799223479723,
+              "offset": 0.10485961572550836,
+              "rms_polarisation": 0.005543727195118373
+            }
+          ]
+        }
+      ],
+      "arrhenius_regressions": [
+        {
+          "weighting": "script_inverse_half_width",
+          "Ea_meV": 59.74895962512347,
+          "Ea_regression_SE_meV": 3.8870946782147686,
+          "alpha0_ps_inverse": 4.8770834611011065,
+          "regression_dof": 2
+        },
+        {
+          "weighting": "propagated_log_inverse_variance",
+          "Ea_meV": 61.0778639571534,
+          "Ea_regression_SE_meV": 3.5417707243126744,
+          "alpha0_ps_inverse": 5.545400461733508,
+          "regression_dof": 2
+        }
+      ]
+    },
+    {
+      "delta_K_nominal_A_inverse": 0.55,
+      "level_last_five_points": false,
+      "grouped_results": [
+        {
+          "temperature_K": 113.0,
+          "alpha_ps_inverse": 0.010496925169797874,
+          "alpha_68pct_half_width": 0.0013728209573895325,
+          "runs": [
+            {
+              "run_id": 10768,
+              "delta_K_A_inverse": 0.5490529419454918,
+              "cutoff_ps": 12.0,
+              "points": 38,
+              "alpha_ps_inverse": 0.010496925169797874,
+              "alpha_68pct_half_width": 0.0013728209573895325,
+              "amplitude": 0.038390945298249234,
+              "offset": 0.34994507351269444,
+              "rms_polarisation": 0.0033076935409976716
+            }
+          ]
+        },
+        {
+          "temperature_K": 118.0,
+          "alpha_ps_inverse": 0.013171387811086555,
+          "alpha_68pct_half_width": 0.0016046460789642296,
+          "runs": [
+            {
+              "run_id": 10767,
+              "delta_K_A_inverse": 0.5490449672208668,
+              "cutoff_ps": 12.0,
+              "points": 38,
+              "alpha_ps_inverse": 0.013171387811086555,
+              "alpha_68pct_half_width": 0.0016046460789642296,
+              "amplitude": 0.04538393829488588,
+              "offset": 0.29828895989227594,
+              "rms_polarisation": 0.003578727483704744
+            }
+          ]
+        },
+        {
+          "temperature_K": 125.0,
+          "alpha_ps_inverse": 0.01859786042409779,
+          "alpha_68pct_half_width": 0.0013628997913912944,
+          "runs": [
+            {
+              "run_id": 10607,
+              "delta_K_A_inverse": 0.5484087372768391,
+              "cutoff_ps": 12.0,
+              "points": 38,
+              "alpha_ps_inverse": 0.020276862522710937,
+              "alpha_68pct_half_width": 0.0015168834236381503,
+              "amplitude": 0.08819431018429398,
+              "offset": 0.1377227873710797,
+              "rms_polarisation": 0.0038606417084148356
+            },
+            {
+              "run_id": 10621,
+              "delta_K_A_inverse": 0.5484129705764627,
+              "cutoff_ps": 12.0,
+              "points": 38,
+              "alpha_ps_inverse": 0.01691885832548464,
+              "alpha_68pct_half_width": 0.002337979314643911,
+              "amplitude": 0.07553319364799554,
+              "offset": 0.17982843581005875,
+              "rms_polarisation": 0.0064304233767226915
+            }
+          ]
+        },
+        {
+          "temperature_K": 130.0,
+          "alpha_ps_inverse": 0.02358796211620693,
+          "alpha_68pct_half_width": 0.001561421218431389,
+          "runs": [
+            {
+              "run_id": 10557,
+              "delta_K_A_inverse": 0.5480996095050019,
+              "cutoff_ps": 12.0,
+              "points": 35,
+              "alpha_ps_inverse": 0.021637856491093992,
+              "alpha_68pct_half_width": 0.002463587616547455,
+              "amplitude": 0.06398737330560549,
+              "offset": 0.14558785819112668,
+              "rms_polarisation": 0.004150257804325646
+            },
+            {
+              "run_id": 10571,
+              "delta_K_A_inverse": 0.5481013961105569,
+              "cutoff_ps": 12.0,
+              "points": 39,
+              "alpha_ps_inverse": 0.025538067741319864,
+              "alpha_68pct_half_width": 0.0019527785108181311,
+              "amplitude": 0.08740399734889896,
+              "offset": 0.12075157661486612,
+              "rms_polarisation": 0.0037921633271696133
+            }
+          ]
+        }
+      ],
+      "arrhenius_regressions": [
+        {
+          "weighting": "script_inverse_half_width",
+          "Ea_meV": 60.342981900090884,
+          "Ea_regression_SE_meV": 2.043748339536777,
+          "alpha0_ps_inverse": 5.082257927164474,
+          "regression_dof": 2
+        },
+        {
+          "weighting": "propagated_log_inverse_variance",
+          "Ea_meV": 61.37655513550449,
+          "Ea_regression_SE_meV": 2.0115770150444217,
+          "alpha0_ps_inverse": 5.605781889596742,
+          "regression_dof": 2
+        }
+      ]
+    }
+  ],
+  "uptake": [
+    {
+      "matlab_trace_index": 7,
+      "nominal_temperature_K": 101,
+      "number_of_points": 736,
+      "minimum_reflection": 2.3899686872382407e-06,
+      "normalization": "mean of first ten corrected intensity samples"
+    },
+    {
+      "matlab_trace_index": 6,
+      "nominal_temperature_K": 110,
+      "number_of_points": 1733,
+      "minimum_reflection": 6.371431255203764e-05,
+      "normalization": "mean of first ten corrected intensity samples"
+    },
+    {
+      "matlab_trace_index": 10,
+      "nominal_temperature_K": 125,
+      "number_of_points": 708,
+      "minimum_reflection": 5.9511503522573876e-05,
+      "normalization": "mean of first ten corrected intensity samples"
+    },
+    {
+      "matlab_trace_index": 5,
+      "nominal_temperature_K": 130,
+      "number_of_points": 1587,
+      "minimum_reflection": 4.024686693642377e-05,
+      "normalization": "mean of first ten corrected intensity samples"
+    },
+    {
+      "matlab_trace_index": 3,
+      "nominal_temperature_K": 150,
+      "number_of_points": 403,
+      "minimum_reflection": 4.725690709584708e-05,
+      "normalization": "mean of first ten corrected intensity samples"
+    }
+  ],
+  "method_notes": [
+    "Exp fits follow the supplied windows, bounds, and optional last-five-point leveling.",
+    "Arrhenius intercept is estimated freely. The MATLAB script has an erroneous nonpositive intercept bound with the plotted ns^-1 ordinate.",
+    "Arrhenius SE is residual-based and within-channel only, with two residual degrees of freedom.",
+    "Uptake replay applies plot_dosing.m conversions to archived traces. Reflectivity is not a calibrated mass or coverage observation.",
+    "Neither output is a calibration of twisted bilayer graphene or atmospheric humidity."
+  ]
+}

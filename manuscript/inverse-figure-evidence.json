@@ -1,0 +1,103 @@
+{
+  "source": "results/adsorption_inverse_benchmark.json",
+  "source_sha256": "30208345d66537597636bc822d17605f0f37ef0133c0d915929a9f2807aa0263",
+  "cases_in_order": [
+    "Uniform",
+    "Weak",
+    "Strong"
+  ],
+  "footprint_widths_in_order": [
+    0.1,
+    0.2,
+    0.35
+  ],
+  "figure3": {
+    "mixed_median_abs_D_error_percent": [
+      [
+        11.575510430350977,
+        24.106281364243266,
+        89.99999999999999
+      ],
+      [
+        9.104855237222242,
+        20.704394002661335,
+        84.99999999832191
+      ],
+      [
+        10.988488857848905,
+        26.268655130629075,
+        93.33333333333331
+      ]
+    ],
+    "boundary_hit_counts": [
+      [
+        null,
+        0,
+        0,
+        13
+      ],
+      [
+        8,
+        0,
+        0,
+        9
+      ],
+      [
+        9,
+        0,
+        0,
+        9
+      ]
+    ],
+    "structural_na": "Mean-only uniform-exchange data are independent of diffusivity."
+  },
+  "figure4": {
+    "first_trial_narrow_uniform_case": {
+      "D_true": 0.03,
+      "D_fit": 0.02121988992208988,
+      "heldout_RMSE_coverage_fraction": 8.496001174178773e-05
+    },
+    "first_trial_broad_uniform_case": {
+      "D_true": 0.03,
+      "D_fit": 0.003000000000000002,
+      "heldout_RMSE_coverage_fraction": 5.4974848904836114e-05
+    },
+    "mixed_median_holdout_RMSE_coverage_pp": [
+      [
+        0.006681881372603255,
+        0.00688825359063624,
+        0.005695602654786611
+      ],
+      [
+        0.008206116203852613,
+        0.008065557777897598,
+        0.007008532703620034
+      ],
+      [
+        0.006562177500388233,
+        0.006578288069585957,
+        0.007908081690720463
+      ]
+    ],
+    "exchange_shape_discrepancy": [
+      {
+        "second_exchange_harmonic": -0.12,
+        "median_signed_relative_D_error": -0.07990465124047991,
+        "median_absolute_relative_D_error": 0.14152002605223257,
+        "median_heldout_local_rmse": 6.508662613808677e-05
+      },
+      {
+        "second_exchange_harmonic": 0.0,
+        "median_signed_relative_D_error": 0.011166101097473957,
+        "median_absolute_relative_D_error": 0.10988488857848905,
+        "median_heldout_local_rmse": 6.562177500388233e-05
+      },
+      {
+        "second_exchange_harmonic": 0.12,
+        "median_signed_relative_D_error": 0.12047463587241902,
+        "median_absolute_relative_D_error": 0.13991649085518654,
+        "median_heldout_local_rmse": 6.70244050508164e-05
+      }
+    ]
+  }
+}

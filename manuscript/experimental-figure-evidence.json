@@ -1,0 +1,263 @@
+{
+  "material": "Cryogenic water on Ni(111)-supported monolayer graphene in ultrahigh vacuum.",
+  "original_article": "https://doi.org/10.1038/s41467-021-23226-5",
+  "dataset": "https://doi.org/10.17863/CAM.55076",
+  "license": "CC BY 4.0, except where otherwise indicated by the source repository.",
+  "archive_sha256": "3aacef439a6815af82d3622ac89a4b9ceca10238162eb224df45322a3fc9ceec",
+  "fig5": {
+    "A": "125 K run 10615, nominal momentum transfer 0.22 Å⁻¹. Open markers precede the 12 ps fit cutoff. Solid markers are the included data after averaging the final five points.",
+    "B": "125 K runs 10607 and 10621, nominal momentum transfer 0.55 Å⁻¹. Same processing and cutoff as A.",
+    "C": "Residuals in the replay fit windows for the runs shown in A and B.",
+    "D": "Grouped rates from 113, 118, 125 and 130 K with archived last-five-point leveling. Regressions use inverse rate half-width weighting. Log-axis uncertainties transform the endpoints of the rate half-width.",
+    "E": "Each momentum-transfer channel under two tail treatments and two weighting rules. HW is inverse rate half-width weighting. IV is log-rate inverse-variance weighting. Points show regression estimates and standard errors. Gray band marks published 60 ± 4 meV.",
+    "F": "Individual fits and aggregated rates for the two repeat sets at 0.55 Å⁻¹. Whiskers on group means follow the archived half-width and repeat rule, rather than an estimate of between-run dispersion.",
+    "run_fits_125K": [
+      {
+        "run_id": 10615,
+        "delta_K_A_inverse": 0.21960382246288596,
+        "cutoff_ps": 12.0,
+        "points": 38,
+        "alpha_ps_inverse": 0.01879424245908548,
+        "alpha_68pct_half_width": 0.0007175711162061368,
+        "amplitude": 0.2814012831286403,
+        "offset": 0.10390904781527663,
+        "rms_polarisation": 0.006434461454181242
+      },
+      {
+        "run_id": 10607,
+        "delta_K_A_inverse": 0.5484087372768391,
+        "cutoff_ps": 12.0,
+        "points": 38,
+        "alpha_ps_inverse": 0.020276862611546702,
+        "alpha_68pct_half_width": 0.0014865343210275115,
+        "amplitude": 0.08819431032676882,
+        "offset": 0.13772278740610724,
+        "rms_polarisation": 0.003783399755073425
+      },
+      {
+        "run_id": 10621,
+        "delta_K_A_inverse": 0.5484129705764627,
+        "cutoff_ps": 12.0,
+        "points": 38,
+        "alpha_ps_inverse": 0.016918858335212946,
+        "alpha_68pct_half_width": 0.0022759010311360775,
+        "amplitude": 0.07553319367701437,
+        "offset": 0.1798284358103489,
+        "rms_polarisation": 0.006259682074555344
+      }
+    ],
+    "activation_energy_choices": [
+      {
+        "momentum_A_inverse": 0.22,
+        "level_tail": true,
+        "weighting": "script_inverse_half_width",
+        "Ea_meV": 59.69921282362644,
+        "Ea_regression_SE_meV": 3.894116664538159,
+        "alpha0_ps_inverse": 4.853609456977577,
+        "regression_dof": 2
+      },
+      {
+        "momentum_A_inverse": 0.55,
+        "level_tail": true,
+        "weighting": "script_inverse_half_width",
+        "Ea_meV": 60.18383599530599,
+        "Ea_regression_SE_meV": 2.0503357425462583,
+        "alpha0_ps_inverse": 5.007259768712002,
+        "regression_dof": 2
+      },
+      {
+        "momentum_A_inverse": 0.22,
+        "level_tail": false,
+        "weighting": "script_inverse_half_width",
+        "Ea_meV": 59.74895962512347,
+        "Ea_regression_SE_meV": 3.8870946782147686,
+        "alpha0_ps_inverse": 4.8770834611011065,
+        "regression_dof": 2
+      },
+      {
+        "momentum_A_inverse": 0.55,
+        "level_tail": false,
+        "weighting": "script_inverse_half_width",
+        "Ea_meV": 60.342981900090884,
+        "Ea_regression_SE_meV": 2.043748339536777,
+        "alpha0_ps_inverse": 5.082257927164474,
+        "regression_dof": 2
+      },
+      {
+        "momentum_A_inverse": 0.22,
+        "level_tail": true,
+        "weighting": "propagated_log_inverse_variance",
+        "Ea_meV": 60.98401037845151,
+        "Ea_regression_SE_meV": 3.53984431022858,
+        "alpha0_ps_inverse": 5.496399993576145,
+        "regression_dof": 2
+      },
+      {
+        "momentum_A_inverse": 0.55,
+        "level_tail": true,
+        "weighting": "propagated_log_inverse_variance",
+        "Ea_meV": 60.999666712036934,
+        "Ea_regression_SE_meV": 1.9534428131218464,
+        "alpha0_ps_inverse": 5.416469327929254,
+        "regression_dof": 2
+      },
+      {
+        "momentum_A_inverse": 0.22,
+        "level_tail": false,
+        "weighting": "propagated_log_inverse_variance",
+        "Ea_meV": 61.0778639571534,
+        "Ea_regression_SE_meV": 3.5417707243126744,
+        "alpha0_ps_inverse": 5.545400461733508,
+        "regression_dof": 2
+      },
+      {
+        "momentum_A_inverse": 0.55,
+        "level_tail": false,
+        "weighting": "propagated_log_inverse_variance",
+        "Ea_meV": 61.37655513550449,
+        "Ea_regression_SE_meV": 2.0115770150444217,
+        "alpha0_ps_inverse": 5.605781889596742,
+        "regression_dof": 2
+      }
+    ],
+    "replicate_groups_at_0p55_A_inverse": [
+      {
+        "temperature_K": 125.0,
+        "alpha_ps_inverse": 0.018597860473379822,
+        "alpha_68pct_half_width": 0.0013302217756454347,
+        "runs": [
+          {
+            "run_id": 10607,
+            "delta_K_A_inverse": 0.5484087372768391,
+            "cutoff_ps": 12.0,
+            "points": 38,
+            "alpha_ps_inverse": 0.020276862611546702,
+            "alpha_68pct_half_width": 0.0014865343210275115,
+            "amplitude": 0.08819431032676882,
+            "offset": 0.13772278740610724,
+            "rms_polarisation": 0.003783399755073425
+          },
+          {
+            "run_id": 10621,
+            "delta_K_A_inverse": 0.5484129705764627,
+            "cutoff_ps": 12.0,
+            "points": 38,
+            "alpha_ps_inverse": 0.016918858335212946,
+            "alpha_68pct_half_width": 0.0022759010311360775,
+            "amplitude": 0.07553319367701437,
+            "offset": 0.1798284358103489,
+            "rms_polarisation": 0.006259682074555344
+          }
+        ]
+      },
+      {
+        "temperature_K": 130.0,
+        "alpha_ps_inverse": 0.023594035223432924,
+        "alpha_68pct_half_width": 0.0015055106132258423,
+        "runs": [
+          {
+            "run_id": 10557,
+            "delta_K_A_inverse": 0.5480996095050019,
+            "cutoff_ps": 12.0,
+            "points": 35,
+            "alpha_ps_inverse": 0.021650002553838813,
+            "alpha_68pct_half_width": 0.0023847147945054346,
+            "amplitude": 0.06399919902883987,
+            "offset": 0.14559172513402677,
+            "rms_polarisation": 0.004015284292245797
+          },
+          {
+            "run_id": 10571,
+            "delta_K_A_inverse": 0.5481013961105569,
+            "cutoff_ps": 12.0,
+            "points": 39,
+            "alpha_ps_inverse": 0.02553806789302704,
+            "alpha_68pct_half_width": 0.0018735122605358083,
+            "amplitude": 0.08740399757929823,
+            "offset": 0.12075157665363097,
+            "rms_polarisation": 0.0036382336203465023
+          }
+        ]
+      }
+    ]
+  },
+  "fig6": {
+    "A": "Normalised specular reflectivity for all five dosing traces selected by the archive plotting script, on their full archived time ranges.",
+    "B": "Ionisation-corrected extractor gauge pressure for the same five time series, on the same clock. This is an instrument pressure channel.",
+    "C": "125 K reflectivity versus its partnered extractor pressure, with elapsed record time encoded by color. This shows the observed path with no fitting.",
+    "D": "First ten corrected-intensity samples used for each baseline, expressed as percentage deviations from that run’s first-ten mean.",
+    "E": "Within-record minimum and final measured reflectivity. Run endpoints occur at different times.",
+    "F": "Positive inter-sample intervals for the five archival records. Boxes show interquartile range, lines median, and whiskers the 5th to 95th percentile. Counts include the full records.",
+    "dosing_trace_order": [
+      7,
+      6,
+      10,
+      5,
+      3
+    ],
+    "rows": 5167,
+    "normalization": "Intensity corrected for analyser attenuation and divided by the mean of its first ten samples. Clock shifted by −60 s, matching the archive plotting convention.",
+    "summaries": [
+      {
+        "temperature_K": 101,
+        "observations": 736,
+        "start_s": -54.77482,
+        "end_s": 1065.009806,
+        "median_interval_s": 1.5324709999999868,
+        "first_ten_reflection_sample_sd": 0.007647305931303527,
+        "minimum_reflection": 2.3899686872382407e-06,
+        "final_reflection": 2.4926054021158656e-06,
+        "min_pressure_mbar": 6.474160000000001e-10,
+        "max_pressure_mbar": 3.08336e-09
+      },
+      {
+        "temperature_K": 110,
+        "observations": 1733,
+        "start_s": -54.631548,
+        "end_s": 2983.284883,
+        "median_interval_s": 1.5839969999999646,
+        "first_ten_reflection_sample_sd": 0.003443669131677285,
+        "minimum_reflection": 6.371431255203764e-05,
+        "final_reflection": 0.15024233014636199,
+        "min_pressure_mbar": 6.959680000000001e-10,
+        "max_pressure_mbar": 2.503424e-09
+      },
+      {
+        "temperature_K": 125,
+        "observations": 708,
+        "start_s": -54.597697,
+        "end_s": 1040.047138,
+        "median_interval_s": 1.5378860000000145,
+        "first_ten_reflection_sample_sd": 0.016271890284171708,
+        "minimum_reflection": 5.9511503522573876e-05,
+        "final_reflection": 0.20650740204064527,
+        "min_pressure_mbar": 1.0006864e-09,
+        "max_pressure_mbar": 6.734784e-09
+      },
+      {
+        "temperature_K": 130,
+        "observations": 1587,
+        "start_s": -54.61677,
+        "end_s": 2747.188172,
+        "median_interval_s": 1.5828179999999463,
+        "first_ten_reflection_sample_sd": 0.006151928108911914,
+        "minimum_reflection": 4.024686693642377e-05,
+        "final_reflection": 0.8957682835563936,
+        "min_pressure_mbar": 6.543488000000002e-10,
+        "max_pressure_mbar": 1.6293760000000003e-08
+      },
+      {
+        "temperature_K": 150,
+        "observations": 403,
+        "start_s": -54.592118,
+        "end_s": 571.423416,
+        "median_interval_s": 1.5383725000000368,
+        "first_ten_reflection_sample_sd": 0.009023849363091054,
+        "minimum_reflection": 4.725690709584708e-05,
+        "final_reflection": 0.9012616441092505,
+        "min_pressure_mbar": 6.659072000000001e-10,
+        "max_pressure_mbar": 1.0267488000000002e-08
+      }
+    ]
+  }
+}
