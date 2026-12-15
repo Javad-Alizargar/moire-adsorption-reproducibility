@@ -26,6 +26,11 @@ SPATIAL_GAIN = 0.85
 BLURS = [0.10, 0.20, 0.35]
 D_LIMITS = (0.003, 0.20)
 B_LIMITS = (0.40, 2.00)
+REPEATS = 192
+BOUND_LOG_TOLERANCE = 0.01
+TRF_OPTIONS = dict(method='trf', jac='2-point', diff_step=None, tr_solver='exact',
+                   ftol=1e-8, xtol=1e-8, gtol=1e-8, x_scale=1.0, loss='linear', max_nfev=55)
+BOUNDED_OPTIONS = dict(xatol=1e-5, maxiter=500)
 CASES = [
     {'name': 'uniform exchange', 'side': 1.0, 'D': 0.030, 'b': 1.0, 'delta': 0.0},
     {'name': 'small cell and weak heterogeneity', 'side': 0.8, 'D': 0.020, 'b': 0.85, 'delta': 0.10},
@@ -65,8 +70,8 @@ def fv_operator(side, diffusivity, b, delta, blur, times, protocol, points=24):
 
     Because the input and coefficients depend only on fractional coordinate u,
     the six-neighbor hexagonal-dual stencil reduces to a cyclic second
-    difference with coefficient 4/(3h^2). For the fit we keep the first
-    points/2-1 modes to exclude the Nyquist edge of the cosine basis.
+    difference with coefficient 4/(3h^2). The fit uses points/2 modes,
+    indexed from 0 to points/2-1, excluding the Nyquist mode.
     """
     indices = np.arange(points // 2)
     h = side / points
@@ -117,13 +122,13 @@ def inverse_problem(case, blur, mask, observed, points=24, gain=SPATIAL_GAIN):
 
     if few_parameters:
         fit = minimize_scalar(lambda log_b: np.sum(residual([np.log(D_LIMITS[0]), log_b])**2),
-                              bounds=np.log(B_LIMITS), method='bounded')
+                              bounds=np.log(B_LIMITS), method='bounded', options=BOUNDED_OPTIONS)
         log_fit = [np.log(D_LIMITS[0]), fit.x]
         diffusivity = None
     else:
         bounds = np.log([[D_LIMITS[0], B_LIMITS[0]], [D_LIMITS[1], B_LIMITS[1]]])
         starts = [(0.012, 1.0), (0.085, 1.0)]
-        fits = [least_squares(residual, np.log(start), bounds=bounds, max_nfev=55) for start in starts]
+        fits = [least_squares(residual, np.log(start), bounds=bounds, **TRF_OPTIONS) for start in starts]
         fit = min(fits, key=lambda item: item.cost)
         if not fit.success:
             raise RuntimeError(fit.message)
@@ -152,7 +157,7 @@ def profile_diffusion(residual):
             values = residual([np.log(diffusivity), log_b])
             return np.dot(values, values)
 
-        fit = minimize_scalar(objective, bounds=np.log(B_LIMITS), method='bounded')
+        fit = minimize_scalar(objective, bounds=np.log(B_LIMITS), method='bounded', options=BOUNDED_OPTIONS)
         rows.append([float(diffusivity), float(fit.fun)])
     minimum = min(row[1] for row in rows)
     # Approximate likelihood contour for one profiled parameter, descriptive
@@ -163,7 +168,7 @@ def profile_diffusion(residual):
             'touches_search_bound': within[0] == D_LIMITS[0] or within[-1] == D_LIMITS[-1]}
 
 
-def cases_to_run(repeats=24):
+def cases_to_run(repeats=REPEATS):
     designs = {'mean': np.zeros(len(TIMES), dtype=bool), 'mixed': np.arange(len(TIMES)) % 2 == 1}
     rows = []
     for ci, case in enumerate(CASES):
@@ -226,7 +231,7 @@ def verify_closed_form():
     assert np.max(np.abs(exact_contrast - SOURCE_CONTRAST * np.exp(-0.5 * q2 * 0.10**2) * observed[:, 1])) < 1e-10
 
 
-def discrepancy_check(repeats=24):
+def discrepancy_check(repeats=REPEATS):
     """Keep the actual pressure schedule and add an unmodeled exchange mode."""
     case = CASES[-1]
     blur = 0.10
@@ -247,7 +252,9 @@ def discrepancy_check(repeats=24):
         rows.append({'second_exchange_harmonic': perturbation,
                      'median_signed_relative_D_error': float(np.median(np.array(estimates) / case['D'] - 1.0)),
                      'median_absolute_relative_D_error': float(np.median(np.abs(np.array(estimates) / case['D'] - 1.0))),
-                     'median_heldout_local_rmse': float(np.median(rmse))})
+                     'signed_relative_D_error_iqr': np.quantile(np.array(estimates) / case['D'] - 1.0, [0.25, 0.75]).tolist(),
+                     'median_heldout_local_rmse': float(np.median(rmse)),
+                     'heldout_local_rmse_iqr': np.quantile(rmse, [0.25, 0.75]).tolist()})
     return rows
 
 
@@ -255,13 +262,18 @@ def summarize(rows):
     summaries = []
     for row in rows:
         true_d = row['case']['D']
-        recovered = [fit['D_fit'] for fit in row['fits'] if fit['D_fit'] is not None]
+        recovered = np.array([fit['D_fit'] for fit in row['fits'] if fit['D_fit'] is not None])
+        recovery_error = np.abs(recovered / true_d - 1)
+        near_bound = np.any(np.abs(np.log(recovered[:, None] / D_LIMITS)) < BOUND_LOG_TOLERANCE, axis=1)
         validation = [fit['heldout_local_rmse'] for fit in row['fits'] if 'heldout_local_rmse' in fit]
         summaries.append({
             'case': row['case']['name'], 'blur': row['blur_sigma_over_side'], 'design': row['design'],
-            'median_absolute_relative_D_error': float(np.median(np.abs(np.array(recovered) / true_d - 1))) if recovered else None,
-            'D_search_bound_hits': int(sum(abs(np.log(x / D_LIMITS[0])) < 0.01 or abs(np.log(x / D_LIMITS[1])) < 0.01 for x in recovered)),
+            'median_absolute_relative_D_error': float(np.median(recovery_error)) if recovered.size else None,
+            'absolute_relative_D_error_iqr': np.quantile(recovery_error, [0.25, 0.75]).tolist() if recovered.size else None,
+            'D_search_bound_hits': int(np.sum(near_bound)) if recovered.size else None,
+            'D_search_bound_hit_fraction': float(np.mean(near_bound)) if recovered.size else None,
             'median_heldout_local_rmse': float(np.median(validation)) if validation else None,
+            'heldout_local_rmse_iqr': np.quantile(validation, [0.25, 0.75]).tolist() if validation else None,
             'expected_data_likelihood_set': row['expected_data_profile']['sampled_likelihood_set'],
         })
     return summaries
@@ -272,11 +284,13 @@ def run():
     checks = verify_model()
     rows = cases_to_run()
     result = {'scope': 'Synthetic, model-matched feasibility benchmark with independent spatial discretizations.',
-              'assumptions': 'Single dilute species, known exchange contrast and shape, periodic oblique cell, independent Gaussian noise, fixed pressure timing, unknown mean and local amplitudes.',
+              'assumptions': 'Single dilute species; known exchange contrast, footprint width, alignment, and pressure input; one-coordinate periodic problem; independent Gaussian noise; unknown mean and local amplitudes.',
               'design': {'calibration_pressure_steps': CALIBRATION, 'withheld_pressure_steps': VALIDATION,
                          'observations_per_fit': len(TIMES), 'noise_sd': NOISE, 'D_search': D_LIMITS,
                          'true_source_amplitude': SOURCE_AMPLITUDE, 'true_local_gain': SPATIAL_GAIN,
-                         'random_replicates': 24, 'fit_points': 24, 'truth_points': 96},
+                         'random_replicates': REPEATS, 'fit_points': 24, 'truth_points': 96,
+                         'D_bound_natural_log_tolerance': BOUND_LOG_TOLERANCE,
+                         'solver_settings': {'least_squares': TRF_OPTIONS, 'minimize_scalar': BOUNDED_OPTIONS}},
               'checks': checks, 'summary': summarize(rows), 'runs': rows,
               'exchange_shape_discrepancy': discrepancy_check()}
     path = Path(__file__).parent / 'results' / 'adsorption_inverse_benchmark.json'

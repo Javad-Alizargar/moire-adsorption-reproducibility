@@ -31,10 +31,6 @@ SYMBOLS = ['o', 's', '^']
 CASES = ['Uniform', 'Weak', 'Strong']
 
 
-def pct_median(data, field, truth):
-    return 100 * np.median([abs(fit[field] / truth - 1) for fit in data['fits']])
-
-
 def fit_field(row, field):
     return np.array([fit[field] for fit in row['fits']])
 
@@ -49,20 +45,27 @@ def verify_inputs(record):
     assert len(record['summary']) == len(record['runs']) == 18
     for row, summary in zip(record['runs'], record['summary']):
         case = row['case']
-        assert len(row['fits']) == record['design']['random_replicates'] == 24
+        assert len(row['fits']) == record['design']['random_replicates']
         assert row['observations'] == record['design']['observations_per_fit'] == 32
         assert row['local_observations'] == (16 if row['design'] == 'mixed' else 0)
         assert case['name'] == summary['case']
         if row['fits'][0]['D_fit'] is None:
             assert summary['median_absolute_relative_D_error'] is None
             assert summary['median_heldout_local_rmse'] is None
+            assert summary['D_search_bound_hit_fraction'] is None
             continue
-        assert np.isclose(pct_median(row, 'D_fit', case['D']), 100 * summary['median_absolute_relative_D_error'])
-        assert np.isclose(np.median(fit_field(row, 'heldout_local_rmse')), summary['median_heldout_local_rmse'])
         low, high = record['design']['D_search']
         fits = fit_field(row, 'D_fit')
-        count = int(np.sum((np.abs(np.log(fits / low)) < 0.01) | (np.abs(np.log(fits / high)) < 0.01)))
+        errors = np.abs(fits / case['D'] - 1)
+        rmse = fit_field(row, 'heldout_local_rmse')
+        assert np.isclose(np.median(errors), summary['median_absolute_relative_D_error'])
+        assert np.allclose(np.quantile(errors, [.25, .75]), summary['absolute_relative_D_error_iqr'])
+        assert np.isclose(np.median(rmse), summary['median_heldout_local_rmse'])
+        assert np.allclose(np.quantile(rmse, [.25, .75]), summary['heldout_local_rmse_iqr'])
+        tolerance = record['design']['D_bound_natural_log_tolerance']
+        count = int(np.sum((np.abs(np.log(fits / low)) < tolerance) | (np.abs(np.log(fits / high)) < tolerance)))
         assert count == summary['D_search_bound_hits']
+        assert np.isclose(count / len(fits), summary['D_search_bound_hit_fraction'])
 
 
 def layout():
@@ -96,6 +99,11 @@ def write_figure(figure, filename):
     plt.close(figure)
 
 
+def iqr_offsets(medians, quartiles):
+    lower, upper = np.asarray(quartiles).T
+    return [medians - lower, upper - medians]
+
+
 def recovery_figure(record):
     figure, (a, b, c, d, e, f) = layout()
     rows = record['runs']
@@ -115,7 +123,7 @@ def recovery_figure(record):
     a.legend(loc='upper right', ncol=2, columnspacing=0.5, handlelength=1.2,
              frameon=True, facecolor='white', edgecolor='none', framealpha=0.93)
 
-    panel(b, 'B  Diffusivity recovery', 'Footprint SD / cell side', 'Median absolute relative error (%)')
+    panel(b, 'B  Diffusivity recovery', 'Footprint SD / cell side', r'Absolute relative $D$ error (%)')
     panel(c, 'C  Profile-set width', 'Footprint SD / cell side', r'Upper bound / lower bound')
     panel(f, 'F  Response amplitudes', 'Footprint SD / cell side', 'Median / true value (%)')
     c.set_yscale('log')
@@ -123,26 +131,36 @@ def recovery_figure(record):
     c.yaxis.set_minor_locator(NullLocator())
     c.axhline(record['design']['D_search'][1] / record['design']['D_search'][0], ls=':', color=GREY, lw=0.9)
     bound_counts = []
+    bound_fractions = []
     true_amplitude = record['design']['true_source_amplitude']
     true_excess = true_amplitude * record['design']['true_local_gain']
+    amplitude_medians = []
     for ci, (label, color, marker) in enumerate(zip(CASES, COLORS, SYMBOLS)):
         data = [row_for(rows, ci, wi, 'mixed') for wi in range(3)]
         mean = summaries[ci * 6]
         selected = summaries[ci * 6 + 1:ci * 6 + 6:2]
-        error = [100 * s['median_absolute_relative_D_error'] for s in selected]
+        error = 100 * np.array([s['median_absolute_relative_D_error'] for s in selected])
+        quartiles = 100 * np.array([s['absolute_relative_D_error_iqr'] for s in selected])
         intervals = [r['expected_data_profile']['sampled_likelihood_set'] for r in data]
         bounds = [s['D_search_bound_hits'] for s in selected]
         bound_counts.append([np.nan if ci == 0 else mean['D_search_bound_hits'], *bounds])
-        b.plot(WIDTHS, error, color=color, marker=marker, label=label)
+        fractions = [s['D_search_bound_hit_fraction'] for s in selected]
+        bound_fractions.append([None if ci == 0 else mean['D_search_bound_hit_fraction'], *fractions])
+        offsets = np.array(WIDTHS) + (ci - 1) * 0.006
+        b.errorbar(offsets, error, yerr=iqr_offsets(error, quartiles), color=color,
+                   marker=marker, capsize=2.1, elinewidth=1.0, label=label)
         if ci:
             b.axhline(100 * mean['median_absolute_relative_D_error'], color=color, ls='--', lw=0.9, alpha=0.62)
         c.plot(WIDTHS, [high / low for low, high in intervals], marker=marker, color=color, label=label)
-        f.plot(WIDTHS, [100 * np.median(fit_field(r, 'amplitude_fit')) / true_amplitude for r in data],
-               marker=marker, color=color, ls='--', lw=1.2)
-        f.plot(WIDTHS, [100 * np.median(fit_field(r, 'contrast_amplitude_fit')) / true_excess for r in data],
-               marker=marker, color=color)
-    b.legend(loc='center left')
-    b.set_ylim(0, 103)
+        source_amplitudes = [100 * np.median(fit_field(r, 'amplitude_fit')) / true_amplitude for r in data]
+        excess_amplitudes = [100 * np.median(fit_field(r, 'contrast_amplitude_fit')) / true_excess for r in data]
+        amplitude_medians.append({'source_percent': source_amplitudes, 'excess_percent': excess_amplitudes})
+        f.plot(WIDTHS, source_amplitudes, marker=marker, color=color, ls='--', lw=1.2)
+        f.plot(WIDTHS, excess_amplitudes, marker=marker, color=color)
+    b.legend(loc='upper left')
+    b.set_yscale('log')
+    b.set_yticks([5, 10, 20, 50, 100, 200, 500], ['5', '10', '20', '50', '100', '200', '500'])
+    b.yaxis.set_minor_locator(NullLocator())
     f.axhline(100, color='#85909b', ls=':', lw=0.9)
     f.plot([], [], color=INK, ls='--', label='Source')
     f.plot([], [], color=INK, label='Local excess')
@@ -153,17 +171,18 @@ def recovery_figure(record):
     panel(d, 'D  Diffusivity bound hits', 'Design and footprint SD / side', '')
     d.grid(False)
     counts = np.array(bound_counts)
+    percentages = 100 * np.array(bound_fractions, dtype=float)
     heat = matplotlib.colormaps['Blues'].copy()
     heat.set_bad(color='#e7e9ed')
-    # Draw filled polygons so the annotated count grid remains vector in PDF.
-    d.pcolormesh(np.arange(5) - .5, np.arange(4) - .5, counts, vmin=0, vmax=16, cmap=heat)
+    # Draw filled polygons so the annotated percentage grid remains vector in PDF.
+    d.pcolormesh(np.arange(5) - .5, np.arange(4) - .5, percentages, vmin=0, vmax=100, cmap=heat)
     d.invert_yaxis()
     d.set_xticks(range(4), ['Mean', '0.10', '0.20', '0.35'])
     d.set_yticks(range(3), CASES)
-    for i, j in np.ndindex(counts.shape):
-        num = counts[i, j]
-        label = 'NA' if np.isnan(num) else f'{num:.0f}/24'
-        d.text(j, i, label, ha='center', va='center', color='white' if num >= 11 else INK, fontweight='semibold')
+    for i, j in np.ndindex(percentages.shape):
+        percent = percentages[i, j]
+        label = 'NA' if np.isnan(percent) else f'{percent:.1f}%'
+        d.text(j, i, label, ha='center', va='center', color='white' if percent >= 62 else INK, fontweight='semibold')
     for spine in d.spines.values():
         spine.set_visible(False)
 
@@ -172,7 +191,7 @@ def recovery_figure(record):
         row = row_for(rows, 2, wi, 'mixed')
         rate = fit_field(row, 'D_fit') / cases[2]['D']
         loss = fit_field(row, 'b_fit') / cases[2]['b']
-        e.scatter(rate, loss, color=color, label=f'{width:.2f}', marker=marker, s=23, alpha=0.69, edgecolor='none')
+        e.scatter(rate, loss, color=color, label=f'{width:.2f}', marker=marker, s=16, alpha=0.52, edgecolor='none')
     e.axvline(1, color=GREY, ls=':', lw=0.9)
     e.axhline(1, color=GREY, ls=':', lw=0.9)
     rate_tick(e, [0.07, 0.20, 0.50, 1, 2, 4])
@@ -183,7 +202,11 @@ def recovery_figure(record):
     return {
         'mixed_median_abs_D_error_percent': [[100 * summaries[6 * ci + 2 * wi + 1]['median_absolute_relative_D_error']
                                              for wi in range(3)] for ci in range(3)],
+        'mixed_abs_D_error_iqr_percent': [[[100 * v for v in summaries[6 * ci + 2 * wi + 1]['absolute_relative_D_error_iqr']]
+                                          for wi in range(3)] for ci in range(3)],
         'boundary_hit_counts': [[None if np.isnan(v) else int(v) for v in row] for row in counts],
+        'boundary_hit_fractions': bound_fractions,
+        'fitted_amplitude_medians_relative_to_truth': amplitude_medians,
         'structural_na': 'Mean-only uniform-exchange data are independent of diffusivity.',
     }
 
@@ -248,11 +271,15 @@ def holdout_figure(record):
     stress = sorted(record['exchange_shape_discrepancy'], key=lambda row: row['second_exchange_harmonic'])
     levels = [r['second_exchange_harmonic'] for r in stress]
     st_colors = [BLUE, '#8b96a1', RUST]
-    e.bar(levels, [100 * r['median_signed_relative_D_error'] for r in stress], width=0.055,
-          color=st_colors, zorder=2)
+    signed = 100 * np.array([r['median_signed_relative_D_error'] for r in stress])
+    forecast = 100 * np.array([r['median_heldout_local_rmse'] for r in stress])
+    e.bar(levels, signed, width=0.055, color=st_colors, zorder=2)
+    e.errorbar(levels, signed, yerr=iqr_offsets(signed, 100 * np.array([r['signed_relative_D_error_iqr'] for r in stress])),
+               fmt='none', ecolor=INK, elinewidth=1, capsize=3, zorder=3)
     e.axhline(0, color=GREY, lw=0.9)
-    f.bar(levels, [100 * r['median_heldout_local_rmse'] for r in stress], width=0.055,
-          color=st_colors, zorder=2)
+    f.bar(levels, forecast, width=0.055, color=st_colors, zorder=2)
+    f.errorbar(levels, forecast, yerr=iqr_offsets(forecast, 100 * np.array([r['heldout_local_rmse_iqr'] for r in stress])),
+               fmt='none', ecolor=INK, elinewidth=1, capsize=3, zorder=3)
     f.axhline(noise_pp, color=GREY, ls=':', lw=0.9, label='Noise SD')
     f.legend(loc='best', handlelength=1.3)
     f.set(ylim=(0, 0.023), yticks=[0, .005, .010, .015, .020])

@@ -1,4 +1,4 @@
-"""Independent quadrature and linear-algebra checks for the draft's bounds."""
+"""Independent quadrature and linear-algebra checks for the analytical results."""
 
 import json
 from pathlib import Path
@@ -32,6 +32,31 @@ def project_out(vector, nuisance):
     return vector - nuisance @ coefficients
 
 
+def saturation_check():
+    """Apply the full-grid step generator twice to the initial source."""
+    points = 64
+    mode = np.cos(2 * np.pi * np.arange(points) / points)
+    wave_sq = Q2 * np.fft.fftfreq(points, d=1 / points)**2
+    rate = A * 1.25
+    d_values = (0.003, 0.20)
+    checks = []
+    for contrast in (0.0, RHO):
+        adsorption = rate * (1 + contrast * mode)
+        derivatives = []
+        for diffusivity in d_values:
+            def generator(field):
+                curvature = np.fft.ifft(-wave_sq * np.fft.fft(field)).real
+                return diffusivity * curvature - (B + adsorption) * field
+
+            derivatives.append(float(generator(generator(adsorption)).mean()))
+        measured = derivatives[1] - derivatives[0]
+        expected = (d_values[1] - d_values[0]) * rate**2 * contrast**2 * Q2 / 2
+        np.testing.assert_allclose(measured, expected, rtol=1e-12, atol=1e-16)
+        checks.append({"adsorption_contrast": contrast, "mean_third_derivative_difference": measured,
+                       "analytical_difference": expected})
+    return checks
+
+
 def run():
     pmax = max(level for _, level in PRESSURE)
     rates = [B, B + D * Q2]
@@ -63,6 +88,7 @@ def run():
             assert largest_change <= limit
             output['forecast_bound_max_ratio'] = max(float(largest_change / limit), output['forecast_bound_max_ratio'])
     assert all(row['profiled_D_information_unit_noise'] > 0 for row in output['profile_information'])
+    output['langmuir_step_onset'] = saturation_check()
     destination = PROJECT / 'results' / 'manuscript_analytical_audit.json'
     destination.write_text(json.dumps(output, indent=2) + '\n', encoding='utf-8')
     print('Verified by independent quadrature and nuisance projection:', output)

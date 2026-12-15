@@ -13,5 +13,17 @@
       "sigma_over_side": 0.35,
       "profiled_D_information_unit_noise": 1.6389538835251343e-05
     }
+  ],
+  "langmuir_step_onset": [
+    {
+      "adsorption_contrast": 0.0,
+      "mean_third_derivative_difference": 0.0,
+      "analytical_difference": 0.0
+    },
+    {
+      "adsorption_contrast": 0.65,
+      "mean_third_derivative_difference": 0.001108986995223448,
+      "analytical_difference": 0.0011089869952234546
+    }
   ]
 }

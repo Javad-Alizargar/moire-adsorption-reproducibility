@@ -1,0 +1,253 @@
+{
+  "source": "results/moire_2d_inverse_benchmark.json",
+  "source_sha256": "2030184882070269522879c5d679fbc4bb1095b3802b10016b3079832b9cbfe8",
+  "panel_A": "C6 three-wavevector field, antinode and off-antinodal registration",
+  "panels_B_through_D": [
+    {
+      "id": "narrow_centered",
+      "true_width_sigma_over_L": 0.1,
+      "fit_width_sigma_over_L": 0.1,
+      "true_position": [
+        0.0,
+        0.0
+      ],
+      "fit_position": [
+        0.0,
+        0.0
+      ],
+      "relative_D_error_percent": {
+        "q25": -12.448844413484236,
+        "median": 4.284625228184602,
+        "q75": 21.030580908998264
+      },
+      "absolute_relative_D_error_percent": {
+        "q25": 7.63621558356749,
+        "median": 16.318787609375484,
+        "q75": 28.87680736713221
+      },
+      "D_bound_hits": 0,
+      "D_bound_hit_fraction": 0.0,
+      "beta_fit_over_true_percent": {
+        "q25": 94.92635156400777,
+        "median": 102.65753271681686,
+        "q75": 109.21859413573824
+      },
+      "forecast_rmse_coverage_percentage_points": {
+        "q25": 0.0056929094443946195,
+        "median": 0.007886769462057127,
+        "q75": 0.011240274184630531
+      }
+    },
+    {
+      "id": "medium_centered",
+      "true_width_sigma_over_L": 0.2,
+      "fit_width_sigma_over_L": 0.2,
+      "true_position": [
+        0.0,
+        0.0
+      ],
+      "fit_position": [
+        0.0,
+        0.0
+      ],
+      "relative_D_error_percent": {
+        "q25": -25.29974121338543,
+        "median": 7.032393991128849,
+        "q75": 47.800956742933764
+      },
+      "absolute_relative_D_error_percent": {
+        "q25": 17.44520477375923,
+        "median": 38.05084258203409,
+        "q75": 58.541009897809865
+      },
+      "D_bound_hits": 4,
+      "D_bound_hit_fraction": 0.02,
+      "beta_fit_over_true_percent": {
+        "q25": 88.94050235199774,
+        "median": 107.96251740634602,
+        "q75": 123.12820643053217
+      },
+      "forecast_rmse_coverage_percentage_points": {
+        "q25": 0.0055852013974171805,
+        "median": 0.007798933714080683,
+        "q75": 0.011115586663294104
+      }
+    },
+    {
+      "id": "broad_centered",
+      "true_width_sigma_over_L": 0.35,
+      "fit_width_sigma_over_L": 0.35,
+      "true_position": [
+        0.0,
+        0.0
+      ],
+      "fit_position": [
+        0.0,
+        0.0
+      ],
+      "relative_D_error_percent": {
+        "q25": -80.45652711469673,
+        "median": 18.1192023562714,
+        "q75": 334.35554093867046
+      },
+      "absolute_relative_D_error_percent": {
+        "q25": 71.2405755282251,
+        "median": 89.99999999999999,
+        "q75": 334.35554093867046
+      },
+      "D_bound_hits": 86,
+      "D_bound_hit_fraction": 0.43,
+      "beta_fit_over_true_percent": {
+        "q25": 4.458918383408908,
+        "median": 150.36274620923047,
+        "q75": 329.3814562256266
+      },
+      "forecast_rmse_coverage_percentage_points": {
+        "q25": 0.00476663360311576,
+        "median": 0.006860973331970098,
+        "q75": 0.00966218898220617
+      }
+    },
+    {
+      "id": "off_center_calibrated",
+      "true_width_sigma_over_L": 0.1,
+      "fit_width_sigma_over_L": 0.1,
+      "true_position": [
+        0.125,
+        0.125
+      ],
+      "fit_position": [
+        0.125,
+        0.125
+      ],
+      "relative_D_error_percent": {
+        "q25": -24.076173728499594,
+        "median": 6.588537310210196,
+        "q75": 43.792105815066506
+      },
+      "absolute_relative_D_error_percent": {
+        "q25": 15.990486331424275,
+        "median": 35.137046353119324,
+        "q75": 54.89965427915401
+      },
+      "D_bound_hits": 2,
+      "D_bound_hit_fraction": 0.01,
+      "beta_fit_over_true_percent": {
+        "q25": 89.33348296282739,
+        "median": 106.72520450942704,
+        "q75": 121.88013581725721
+      },
+      "forecast_rmse_coverage_percentage_points": {
+        "q25": 0.005582101970808363,
+        "median": 0.007816414285578282,
+        "q75": 0.011149646541215277
+      }
+    },
+    {
+      "id": "off_center_assumed_centered",
+      "true_width_sigma_over_L": 0.1,
+      "fit_width_sigma_over_L": 0.1,
+      "true_position": [
+        0.125,
+        0.125
+      ],
+      "fit_position": [
+        0.0,
+        0.0
+      ],
+      "relative_D_error_percent": {
+        "q25": -28.657442802879267,
+        "median": 1.8826890400309715,
+        "q75": 40.1980760421089
+      },
+      "absolute_relative_D_error_percent": {
+        "q25": 17.00556673560701,
+        "median": 35.523221285205196,
+        "q75": 58.64700079028195
+      },
+      "D_bound_hits": 5,
+      "D_bound_hit_fraction": 0.025,
+      "beta_fit_over_true_percent": {
+        "q25": 42.7587946492705,
+        "median": 50.85151721028437,
+        "q75": 58.13146612803796
+      },
+      "forecast_rmse_coverage_percentage_points": {
+        "q25": 0.005558828308056971,
+        "median": 0.007797705278060795,
+        "q75": 0.0111256374504651
+      }
+    },
+    {
+      "id": "width_0.15_calibrated",
+      "true_width_sigma_over_L": 0.15,
+      "fit_width_sigma_over_L": 0.15,
+      "true_position": [
+        0.0,
+        0.0
+      ],
+      "fit_position": [
+        0.0,
+        0.0
+      ],
+      "relative_D_error_percent": {
+        "q25": -16.32419780835311,
+        "median": 5.3987057649552135,
+        "q75": 28.05917408244081
+      },
+      "absolute_relative_D_error_percent": {
+        "q25": 11.020041244167423,
+        "median": 22.877786153464527,
+        "q75": 39.030750618171666
+      },
+      "D_bound_hits": 0,
+      "D_bound_hit_fraction": 0.0,
+      "beta_fit_over_true_percent": {
+        "q25": 92.5771053619034,
+        "median": 103.85350018713473,
+        "q75": 113.62763074010235
+      },
+      "forecast_rmse_coverage_percentage_points": {
+        "q25": 0.005656810932858412,
+        "median": 0.007893030215743436,
+        "q75": 0.011193158691313997
+      }
+    },
+    {
+      "id": "width_0.15_assumed_0.10",
+      "true_width_sigma_over_L": 0.15,
+      "fit_width_sigma_over_L": 0.1,
+      "true_position": [
+        0.0,
+        0.0
+      ],
+      "fit_position": [
+        0.0,
+        0.0
+      ],
+      "relative_D_error_percent": {
+        "q25": -18.764731595436846,
+        "median": 3.441921226935263,
+        "q75": 26.603319148727294
+      },
+      "absolute_relative_D_error_percent": {
+        "q25": 10.707277962639278,
+        "median": 23.16029082381032,
+        "q75": 39.61443200890109
+      },
+      "D_bound_hits": 0,
+      "D_bound_hit_fraction": 0.0,
+      "beta_fit_over_true_percent": {
+        "q25": 66.9120566236972,
+        "median": 75.12261849507036,
+        "q75": 82.13704545383769
+      },
+      "forecast_rmse_coverage_percentage_points": {
+        "q25": 0.0056194716296323844,
+        "median": 0.007897525907056863,
+        "q75": 0.011230363580441452
+      }
+    }
+  ],
+  "display": "Markers show medians; bars span the first and third quartiles."
+}

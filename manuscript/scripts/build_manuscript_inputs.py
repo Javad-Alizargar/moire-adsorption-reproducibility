@@ -37,14 +37,26 @@ def write_numbers():
     fields['MeanErrors'] = bounds([100 * x['median_absolute_relative_D_error'] for x in summary
                                    if x['design'] == 'mean' and x['median_absolute_relative_D_error'] is not None], 1) + r'\%'
     fields['ForecastErrors'] = bounds([100 * x['median_heldout_local_rmse'] for x in summary if x['design'] == 'mixed'], 4)
+    labels = ('Uniform', 'Weak', 'Strong')
+    repeats = simulation['design']['random_replicates']
+    fields['NoiseReplicates'] = str(repeats)
     table = []
     for width, key in ((0.1, 'NarrowErrors'), (0.2, 'MediumErrors'), (0.35, 'WideErrors')):
         selected = [row for row in summary if row['design'] == 'mixed' and row['blur'] == width]
         errors = bounds([100 * x['median_absolute_relative_D_error'] for x in selected], 1)
-        forecast = bounds([100 * x['median_heldout_local_rmse'] for x in selected], 4)
-        hits = ', '.join(str(x['D_search_bound_hits']) for x in selected)
         fields[key] = errors + r'\%'
-        table.append(f'{width:.2f} & {errors} & {forecast} & {hits}' + r' \\')
+        assert len(selected) == len(labels)
+        if table:
+            table.append(r'\addlinespace')
+        for case_index, (row, label) in enumerate(zip(selected, labels)):
+            footprint = f'{width:.2f}' if case_index == 0 else ''
+            median = 100 * row['median_absolute_relative_D_error']
+            low, high = [100 * value for value in row['absolute_relative_D_error_iqr']]
+            forecast = 100 * row['median_heldout_local_rmse']
+            hits = row['D_search_bound_hits']
+            fraction = 100 * row['D_search_bound_hit_fraction']
+            table.append(f'{footprint} & {label} & {median:.1f} [{low:.1f}, {high:.1f}] & {forecast:.4f} '
+                         f'& {hits}/{repeats} ({fraction:.1f}\\%)' + r' \\')
     stress = {x['second_exchange_harmonic']: x for x in simulation['exchange_shape_discrepancy']}
     for key, perturbation in [('MismatchNegative', -0.12), ('MismatchZero', 0.0), ('MismatchPositive', 0.12)]:
         signed = 100 * stress[perturbation]['median_signed_relative_D_error']
@@ -56,9 +68,10 @@ def write_numbers():
     fields['DosingCount'] = f"{sum(x['number_of_points'] for x in replay['uptake']):,}"
     (MANUSCRIPT / 'result_macros.tex').write_text('\n'.join('\\newcommand{\\' + k + '}{' + v + '}'
                                                            for k, v in fields.items()) + '\n', encoding='utf-8')
-    synthetic_header = r'$\sigma/L$ & Median relative $D$ error (\%) & Median forecast RMSE (pp) & Bound counts \\'
+    synthetic_header = (r'$\sigma/L$ & Case & \shortstack{Absolute relative $D$ error (\%)\\Median [Q1, Q3]} & '
+                        r'\shortstack{Forecast RMSE (pp)\\Median} & \shortstack{Near a bound\\Count (fraction)} \\')
     (MANUSCRIPT / 'synthetic_table.tex').write_text('\n'.join([
-        r'\small', r'\begin{tabular}{cccc}', r'\toprule', synthetic_header, r'\midrule',
+        r'\small', r'\begin{tabular}{@{}clccc@{}}', r'\toprule', synthetic_header, r'\midrule',
         *table, r'\bottomrule', r'\end{tabular}', '']), encoding='utf-8')
     replay_rows = []
     for leveling, low, high in [('Leveled', 0, 1), ('Unleveled', 2, 3)]:
@@ -72,6 +85,10 @@ def write_numbers():
 
 
 SUPPLEMENTARY_RECORDS = [
+    dict(key='langmuir1918', authors=['Langmuir, Irving'],
+         title='The adsorption of gases on plane surfaces of glass, mica and platinum',
+         journal='Journal of the American Chemical Society', volume='40', pages='1361–1403', year=1918,
+         doi='10.1021/ja02242a004'),
     dict(key='tamtogl2015', authors=['Tamtögl, Anton', 'Bahn, Emanuel', 'Zhu, Jianding', 'Fouquet, Peter',
                                  'Ellis, John', 'Allison, William'],
          title='Graphene on Ni(111): Electronic Corrugation and Dynamics from Helium Atom Scattering',
@@ -139,8 +156,12 @@ def write_references():
         journal = escape(item['journal'])
         volume = f" \\textbf{{{escape(item['volume'])}}}" if item['volume'] else ''
         page = f", {escape(item['pages'])}" if item['pages'] else ''
-        link = r'\doiref{' + item['doi'] + '}' if item['doi'] else r'\href{' + item['url'] + '}{Primary record}'
-        entries.append(f"\\bibitem{{{key}}}\n{names}. {title}. {journal}{volume}{page} ({item['year']}). {link}.\n")
+        publication = f"{journal}{volume}{page} ({item['year']})"
+        if item['doi']:
+            publication += r'. \doiref{' + item['doi'] + '}'
+        else:
+            publication = r'\href{' + item['url'] + '}{' + publication + '}'
+        entries.append(f"\\bibitem{{{key}}}\n{names}. {title}. {publication}.\n")
     path = MANUSCRIPT / 'references.tex'
     path.write_text('\\begin{thebibliography}{99}\n' + '\n'.join(entries) + '\\end{thebibliography}\n', encoding='utf-8')
     return len(entries)
